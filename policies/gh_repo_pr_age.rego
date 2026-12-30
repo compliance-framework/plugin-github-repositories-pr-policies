@@ -13,6 +13,7 @@ risk_templates := [{
 	"statement": "Pull requests that remain open for more than three weeks without resolution signal delayed code review, unresolved conflicts, or accumulated drift from the target branch. Stale PRs increase integration complexity, may contain superseded or conflicting changes, and represent unreviewed code that can block security and compliance progress. Long-lived branches also increase the risk of merge conflicts introducing subtle bugs.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "moderate",
+	"violation_ids": ["stale_pull_request"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",

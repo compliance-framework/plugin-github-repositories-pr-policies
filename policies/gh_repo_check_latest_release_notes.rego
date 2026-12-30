@@ -8,6 +8,7 @@ risk_templates := [{
 	"statement": "Releases without notes prevent stakeholders from understanding what changed, what was fixed, or what risks were introduced. This hinders security review, audit compliance, and incident response.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "moderate",
+	"violation_ids": ["no_release_present", "release_has_no_notes"],
 	"threat_refs": [{
 		"system": "https://cwe.mitre.org",
 		"external_id": "CWE-1059",
