@@ -14,6 +14,7 @@ risk_templates := [{
 	"statement": "Large pull requests that nobody has approved, and where reviewers have not commented on a sufficient proportion of changed files are likely to contain unreviewed code. Unreviewed sections of a large changeset may harbour security vulnerabilities, logic errors, or compliance violations that would normally be caught by peer review, increasing the risk of defects reaching production.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "high",
+	"violation_ids": ["insufficient_review_coverage"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",
