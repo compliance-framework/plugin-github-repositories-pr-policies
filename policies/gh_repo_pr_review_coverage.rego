@@ -6,12 +6,12 @@ coverage_threshold := 0.66
 loc_threshold := 50
 
 title := "Pull requests receive sufficient review coverage"
-description := "Large pull requests must have reviewers cover at least 67% of changed files. Smaller PRs (under 50 LOC touched) are exempt."
+description := "Large pull requests must have an approval, or reviewers who cover at least 67% of changed files. Smaller PRs (under 50 LOC touched) are exempt."
 
 risk_templates := [{
 	"name": "Insufficient review file coverage on large pull requests",
 	"title": "Code Changes Merged Without Adequate Reviewer Coverage",
-	"statement": "Large pull requests where reviewers have not commented on a sufficient proportion of changed files are likely to contain unreviewed code. Unreviewed sections of a large changeset may harbour security vulnerabilities, logic errors, or compliance violations that would normally be caught by peer review, increasing the risk of defects reaching production.",
+	"statement": "Large pull requests that nobody has approved, and where reviewers have not commented on a sufficient proportion of changed files are likely to contain unreviewed code. Unreviewed sections of a large changeset may harbour security vulnerabilities, logic errors, or compliance violations that would normally be caught by peer review, increasing the risk of defects reaching production.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "high",
 	"threat_refs": [
@@ -59,6 +59,23 @@ pr_has_sufficient_review(pr) if {
 	reviewed >= required
 }
 
+# An approval covers all files, with or without comments.
+pr_has_sufficient_review(pr) if {
+	approval := pr_reviews(pr)[_]
+	object.get(approval, "state", "") == "APPROVED"
+	not approval_withdrawn(pr, approval)
+}
+
+# GitHub sets the state of a dismissed approval to DISMISSED, also when new commits dismiss it. Without that setting
+# an approval stays valid after new commits, for GitHub and here: branch_dismisses_stale_approvals is about the setting.
+# When a reviewer asks for changes after they approved, the approval keeps its state, and no longer counts.
+approval_withdrawn(pr, approval) if {
+	later := pr_reviews(pr)[_]
+	later.state == "CHANGES_REQUESTED"
+	later.user.login == approval.user.login
+	later.submitted_at > approval.submitted_at
+}
+
 required_reviewed_files(pr) := 0 if {
 	pr_changed_files(pr) <= 0
 }
@@ -103,7 +120,7 @@ pr_title_or_placeholder(pr) := title if {
 	title != ""
 } else := "no title"
 
-pr_coverage_remark(pr) := sprintf("Pull request #%d (%s) has %d LOC touched and only %d/%d reviewed files (required 67%% coverage).", [
+pr_coverage_remark(pr) := sprintf("Pull request #%d (%s) has %d LOC touched, no approval, and only %d/%d reviewed files (required 67%% coverage).", [
 	pr_number(pr),
 	pr_title_or_placeholder(pr),
 	pr_total_loc(pr),
