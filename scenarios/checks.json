@@ -41,6 +41,14 @@
         "pr_unreviewed_after_two_weeks",
         "stale_unresolved_review_thread"
       ]
+    },
+    {
+      "id": "gh_repo_pr_has_description",
+      "package": "compliance_framework.pr_has_description",
+      "subject": "repository",
+      "violations": [
+        "pull_request_without_description"
+      ]
     }
   ]
 }

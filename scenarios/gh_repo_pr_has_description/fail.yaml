@@ -1,0 +1,46 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_repo_pr_has_description-fail
+  description: An open pull request says nothing
+extends: baseline
+# What is different from the plugin's baseline: what the policy has to find. The baseline has these objects, and
+# emulator/scenarios/baseline.yaml of the plugin has their fields:
+#   organization: example-org, upstream, other-org
+#   repository: example-org/app, example-org/tools, example-org/attic, example-org/attic-1 and 2 more
+#   team: example-org/platform, example-org/security, example-org/squad-1, other-org/strangers
+#   team_member: example-org/platform/alice, example-org/platform/member-1, example-org/security/bob, other-org/strangers/mallory
+#   collaborator: example-org/app/alice, example-org/app/bob, example-org/tools/alice, example-org/tools/contractor-1 and 1 more
+#   repository_team: example-org/app/platform, example-org/app/squad-1, example-org/tools/security
+#   workflow: example-org/app/.github/workflows/ci.yml, example-org/app/.github/workflows/security.yml, example-org/tools/.github/workflows/ci.yml, upstream/lib/.github/workflows/ci.yml and 2 more
+#   workflow_run: example-org/app/1, example-org/app/2, example-org/app/3, example-org/app/4 and 3 more
+#   branch: example-org/app/main, example-org/app/release-1, example-org/app/feature, example-org/tools/main and 1 more
+#   branch_protection: example-org/app/main, example-org/app/release-1
+#   branch_rule: example-org/app/main/deletion, example-org/app/main/required_signatures, example-org/app/main/pull_request, example-org/app/main/code_scanning and 3 more
+#   sbom: example-org/app/main, upstream/lib/main
+#   licence_file: upstream/lib/LICENSE, example-org/app/LICENSE
+#   release: example-org/app/v1.3.0, example-org/app/v1.4.0, example-org/app/v1.5.0-rc1, example-org/app/v1.5.0 and 1 more
+#   file: example-org/app/.github/CODEOWNERS, example-org/app/go.mod, example-org/tools/docs/CODEOWNERS
+#   commit: upstream/lib/4444444444444444444444444444444444444444, upstream/lib/1777777777777777777777777777777777777777, upstream/lib/5555555555555555555555555555555555555555
+#   environment: example-org/app/production, example-org/app/staging, example-org/app/preview-1
+#   deployment: example-org/app/1, example-org/app/2, example-org/app/11
+#   deployment_status: example-org/app/1/1, example-org/app/1/2, example-org/app/2/1, example-org/app/2/9
+#   pull: example-org/app/1, example-org/app/2, example-org/app/3, upstream/lib/2
+#   pull_size: example-org/app/1, example-org/app/2, example-org/app/3, upstream/lib/2
+#   review: example-org/app/1/1, example-org/app/1/11, upstream/lib/2/1
+#   issue: upstream/lib/1, upstream/lib/2, upstream/lib/3, upstream/lib/4
+#   issue_comment: upstream/lib/2/1, upstream/lib/2/11, upstream/lib/3/1
+#   thread: example-org/app/1/1, example-org/app/1/21
+#   thread_comment: example-org/app/1/1/1, example-org/app/1/1/21, example-org/app/1/21/1, example-org/app/1/22/1
+# merge changes fields of one, remove: true takes one away, and object adds one.
+state:
+  pull:
+    - key: example-org/app/1
+      merge:
+        body: ""
+check:
+  id: gh_repo_pr_has_description
+  outcome: fail
+  subject:
+    organization: example-org
+    repository: app

@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_repo_pr_has_description-pass
+  description: All pull requests are described
+extends: baseline
+# What is different from the plugin's baseline. Most policies pass on the baseline as it is, and need nothing here.
+state: {}
+check:
+  id: gh_repo_pr_has_description
+  outcome: pass
+  subject:
+    organization: example-org
+    repository: app

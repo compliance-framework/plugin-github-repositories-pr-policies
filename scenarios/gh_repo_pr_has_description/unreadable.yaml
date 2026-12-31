@@ -1,0 +1,46 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_repo_pr_has_description-unreadable
+  description: GitHub refuses the pull requests
+extends: baseline
+# The call that brings the data of the policy fails. The policy may then not pass. These are the calls of
+# the plugin, with the statuses that each can fail with. The policy is tried with the others of 401, 403 and 404 too.
+#   repos/list-for-org (401, 403, 404)
+#   teams/list (401, 403, 404)
+#   teams/list-members-in-org (401, 403, 404)
+#   actions/list-repo-workflows (401, 403, 404)
+#   actions/list-workflow-runs-for-repo (401, 403, 404)
+#   repos/list-branches (401, 403, 404)
+#   repos/get-branch-protection (401, 403, 404)
+#   repos/get-branch-rules (401, 403, 404)
+#   dependency-graph/generate-sbom-report (401, 403, 404)
+#   dependency-graph/fetch-sbom-report (401, 403, 404)
+#   pulls/list (401, 403, 404)
+#   pulls/list-reviews (401, 403, 404)
+#   repos/get-latest-release (401, 403, 404)
+#   repos/get-content (401, 403, 404)
+#   repos/list-deployments (401, 403, 404)
+#   repos/list-deployment-statuses (401, 403, 404)
+#   repos/list-collaborators (401, 403, 404)
+#   repos/list-teams (401, 403, 404)
+#   repos/get-all-environments (401, 403, 404)
+#   repos/get-environment (401, 403, 404)
+#   repos/get (401, 403, 404)
+#   repos/list-commits (401, 403, 404)
+#   licenses/get-for-repo (401, 403, 404)
+#   issues/list-for-repo (401, 403, 404)
+#   issues/list-comments (401, 403, 404)
+#   Query.node (401)
+#   Query.nodes (401)
+faults:
+  - { kind: status, op: pulls/list, status: 403 }
+check:
+  id: gh_repo_pr_has_description
+  # skip: the skip_reason of the policy holds. not-sent: the plugin sends nothing of the policy after this failure.
+  # fail: the policy is meant to fail when nobody knows. Add agent: fails below when the plugin ends with an error.
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app
