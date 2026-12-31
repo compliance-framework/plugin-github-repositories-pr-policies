@@ -1,0 +1,22 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-pr-review-coverage-unreadable
+  description: The credential may not read the reviews
+extends: baseline
+faults:
+  - { kind: status, op: pulls/list-reviews, status: 403 }
+state:
+  pull_size:
+  - key: example-org/app/1
+    merge:
+      additions: 80
+      deletions: 40
+      changedFiles: 5
+check:
+  id: gh_repo_pr_review_coverage
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app

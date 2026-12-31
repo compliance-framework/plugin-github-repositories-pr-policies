@@ -1,0 +1,23 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-pr-review-timeliness-unreadable
+  description: The credential may not read the reviews
+extends: baseline
+faults:
+  - { kind: status, op: pulls/list-reviews, status: 403 }
+state:
+  pull:
+  - key: example-org/app/2
+    merge:
+      created_at:
+        $ago: 384h
+      updated_at:
+        $ago: 360h
+check:
+  id: gh_repo_pr_review_timeliness
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app
